@@ -1,0 +1,11 @@
+/vendor/
+/var/
+/web/core/
+/web/sites/*/files/
+/web/sites/*/settings.php
+/web/modules/contrib/*
+/web/themes/contrib/*
+.DS_Store
+/.env
+!/web/modules/contrib/.gitkeep
+!/web/themes/contrib/.gitkeep
