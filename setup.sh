@@ -32,4 +32,9 @@ PHP
   vendor/bin/drush --uri="http://$host:8888" site:install standard -y --site-name="OHV Site $n" --account-pass="$(openssl rand -hex 24)" > "$data/install.log" 2>&1 || { tail "$data/install.log"; exit 1; }
   vendor/bin/drush --uri="http://$host:8888" recipe core/recipes/page_content_type -y
   vendor/bin/drush --uri="http://$host:8888" php:script "$PWD/homepage.php"
+  if [ "$n" = 1 ]; then
+    # Core Navigation hides the toolbar for users who can access both.
+    vendor/bin/drush --uri="http://$host:8888" en admin_toolbar -y
+    vendor/bin/drush --uri="http://$host:8888" pm:uninstall navigation -y
+  fi
 done
